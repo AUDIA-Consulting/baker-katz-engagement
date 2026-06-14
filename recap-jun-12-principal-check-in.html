@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Recap from Today's Check-In | Baker Katz</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bk-dark: #1a1a2e;
+    --bk-darker: #0f0f1e;
+    --bk-blue: #9fc5e8;
+    --bk-blue-bright: #d4eaff;
+    --bk-blue-dim: rgba(159,197,232,0.15);
+    --bk-gold: #c9a227;
+    --bk-gold-bright: #f0d35a;
+    --bk-gold-dim: rgba(201,162,39,0.12);
+    --bk-green: #7fb069;
+    --bk-orange: #e89b3a;
+    --bk-text: #e0e0e0;
+    --bk-muted: #8a8a9a;
+    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-serif: 'Instrument Serif', Georgia, serif;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { font-size: 22px; }
+  body { font-family: var(--font-sans); background: var(--bk-darker); color: var(--bk-text); line-height:1.65; padding: 2rem 0; }
+  .page { max-width: 1180px; margin: 0 auto; padding: 0 2rem; }
+
+  .header-band {
+    background: var(--bk-dark);
+    padding: 2.75rem 2.75rem 2.25rem 2.75rem;
+    border-radius: 14px 14px 0 0;
+    border-bottom: 4px solid var(--bk-gold);
+    position: relative; overflow: hidden;
+  }
+  .header-band::before {
+    content:''; position:absolute; top:-50%; right:-15%; width:520px; height:520px;
+    background:radial-gradient(circle, rgba(159,197,232,0.07) 0%, transparent 70%);
+    pointer-events:none;
+  }
+  .brand-mark {
+    font-size: .72rem; font-weight: 600; letter-spacing: .22em; text-transform: uppercase;
+    color: var(--bk-blue); margin-bottom: 1rem;
+  }
+  h1 {
+    font-family: var(--font-serif); font-size: 2.4rem; font-weight: 500; color: #fff;
+    line-height: 1.15; margin-bottom: .55rem;
+  }
+  h1 em { font-style: italic; color: var(--bk-blue); }
+  .header-sub {
+    font-family: var(--font-serif); font-style: italic; font-size: 1.15rem; color: var(--bk-blue);
+  }
+  .meta-row {
+    margin-top: 1.5rem; padding-top: 1.25rem;
+    border-top: 1px solid rgba(159,197,232,0.1);
+    display: flex; gap: 1.75rem; flex-wrap: wrap;
+    font-size: .82rem; color: var(--bk-muted);
+  }
+  .meta-row strong { color: var(--bk-blue-bright); font-weight: 500; }
+
+  .opening {
+    background: var(--bk-dark);
+    padding: 1.75rem 2.75rem 1.5rem 2.75rem;
+    border-top: 1px solid rgba(159,197,232,0.06);
+    font-family: var(--font-serif); font-size: 1.15rem; font-style: italic;
+    color: var(--bk-blue-bright); line-height: 1.55;
+  }
+
+  .body-section {
+    background: var(--bk-dark);
+    padding: 2.25rem 2.75rem;
+    border-top: 1px solid rgba(159,197,232,0.06);
+  }
+  .body-section:last-of-type { border-radius: 0 0 14px 14px; }
+  .section-label {
+    font-size: .68rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--bk-gold); margin-bottom: .7rem;
+  }
+  h2 {
+    font-family: var(--font-serif); font-size: 1.7rem; font-weight: 500; color: #fff;
+    line-height: 1.2; margin-bottom: 1rem;
+  }
+  h2 em { font-style: italic; color: var(--bk-blue); }
+  h3 {
+    font-family: var(--font-serif); font-size: 1.2rem; font-weight: 500; color: var(--bk-blue-bright);
+    margin: 1.2rem 0 .55rem;
+  }
+  p { color: var(--bk-text); font-size: 1rem; margin-bottom: .9rem; }
+  p strong { color: #fff; font-weight: 600; }
+
+  .limit-card {
+    background: rgba(232,155,58,0.06);
+    border: 1px solid rgba(232,155,58,0.3);
+    border-left: 4px solid var(--bk-orange);
+    border-radius: 0 12px 12px 0;
+    padding: 1.5rem 1.75rem;
+    margin: 1.25rem 0;
+  }
+  .limit-card h3 {
+    color: var(--bk-orange); margin-top: 0; margin-bottom: .55rem;
+  }
+  .limit-card p:last-child { margin-bottom: 0; }
+
+  .person-card {
+    background: rgba(159,197,232,0.04);
+    border: 1px solid rgba(159,197,232,0.15);
+    border-radius: 12px;
+    padding: 1.5rem 1.75rem;
+    margin-bottom: 1.1rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .person-card::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+    width: 4px; background: var(--bk-blue);
+  }
+  .person-card.jason::before { background: var(--bk-gold); }
+  .person-card.kenneth::before { background: var(--bk-orange); }
+  .person-card.jennifer::before { background: var(--bk-green); }
+  .person-tag {
+    display: inline-block;
+    font-size: .65rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase;
+    padding: .3rem .75rem; border-radius: 100px;
+    margin-bottom: .65rem;
+    background: var(--bk-blue-dim); color: var(--bk-blue-bright);
+  }
+  .person-card.jason .person-tag {
+    background: var(--bk-gold-dim); color: var(--bk-gold-bright);
+  }
+  .person-card.kenneth .person-tag {
+    background: rgba(232,155,58,0.15); color: var(--bk-orange);
+  }
+  .person-card.jennifer .person-tag {
+    background: rgba(127,176,105,0.15); color: #7fb069;
+  }
+  .person-card h3 {
+    font-family: var(--font-serif); font-size: 1.3rem; color: #fff;
+    margin: .25rem 0 .65rem; font-style: italic;
+  }
+  .person-card p { font-size: .96rem; margin-bottom: 0; }
+  .person-card p strong { color: #fff; }
+
+  .timeline-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem;
+    margin: 1.25rem 0;
+  }
+  .timeline-card {
+    background: rgba(159,197,232,0.05);
+    border: 1px solid rgba(159,197,232,0.2);
+    border-top: 3px solid var(--bk-gold);
+    border-radius: 8px;
+    padding: 1.1rem 1.25rem;
+    transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+    cursor: default;
+  }
+  .timeline-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(201,162,39,0.5);
+    background: rgba(159,197,232,0.09);
+    box-shadow: 0 10px 28px rgba(201,162,39,0.18), 0 4px 12px rgba(0,0,0,0.25);
+  }
+  .timeline-card:hover .tc-when {
+    color: var(--bk-gold-bright);
+  }
+  .timeline-card:hover h4 {
+    color: var(--bk-blue-bright);
+  }
+  .timeline-card .tc-when {
+    font-size: .65rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase;
+    color: var(--bk-gold); margin-bottom: .4rem;
+    transition: color 0.3s ease;
+  }
+  .timeline-card h4 {
+    font-family: var(--font-serif); font-size: 1.05rem; color: #fff;
+    margin-bottom: .4rem;
+    transition: color 0.3s ease;
+  }
+  .timeline-card p {
+    font-size: .82rem; margin-bottom: 0; line-height: 1.55;
+  }
+
+  .closing-card {
+    background: linear-gradient(135deg, rgba(159,197,232,0.07), rgba(201,162,39,0.05));
+    border: 1px solid rgba(201,162,39,0.25);
+    border-radius: 12px;
+    padding: 1.5rem 1.75rem;
+    margin-top: 1rem;
+  }
+  .closing-card p:last-child { margin-bottom: 0; }
+  .closing-card .sign-off {
+    font-family: var(--font-serif); font-style: italic;
+    font-size: 1.05rem; color: var(--bk-blue-bright);
+    margin-top: 1rem;
+  }
+
+  footer {
+    text-align: center; padding: 1.5rem; margin-top: 1rem;
+    font-size: .72rem; letter-spacing: .04em; color: var(--bk-muted);
+  }
+
+  @media print {
+    html { font-size: 16px; }
+    body { background: #fff; color: #000; padding: 0; font-size: 11pt; }
+    .header-band, .opening, .body-section { background: #fff !important; }
+    h1, h2, h3, h4, .opening { color: #000 !important; }
+    .limit-card, .person-card, .timeline-card, .closing-card { background: #f8f8f8 !important; }
+    .timeline-card:hover { transform: none; box-shadow: none; }
+  }
+
+  @media (max-width: 720px) {
+    .page { padding: 0 1rem; }
+    .header-band, .opening, .body-section { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .timeline-grid { grid-template-columns: 1fr 1fr; }
+    h1 { font-size: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <div class="header-band">
+    <div class="brand-mark">AUDIA &middot; Baker Katz &middot; Recap</div>
+    <h1>Recap from <em>today's check-in</em></h1>
+    <div class="header-sub">Where we landed and what is next</div>
+    <div class="meta-row">
+      <div><strong>Friday, June 12, 2026</strong></div>
+      <div><strong>To:</strong> Jason, Kenneth, Jennifer</div>
+      <div><strong>From:</strong> Melissa Audia</div>
+    </div>
+  </div>
+
+  <div class="opening">
+    Thank you all for the time this afternoon. A quick summary of where we landed and what comes next.
+  </div>
+
+  <div class="body-section">
+    <div class="section-label">Where we are</div>
+    <h2>Ahead of schedule on setup</h2>
+    <p>Copilot is active in all three accounts. Jennifer has spent this week hands-on, testing summaries and color coding against real inbox volume in both of your mailboxes. The Traci visibility piece is resolved through a recurring Jason and Traci meeting plus automated color tagging of Traci-related email.</p>
+  </div>
+
+  <div class="body-section">
+    <div class="section-label">What we discussed</div>
+    <h2>One real <em>tool limitation</em> we want you to keep in mind</h2>
+    <p>Copilot can read your email and group it into a color-coded summary. What Copilot cannot yet do is apply category color tags directly to the emails themselves. That is a Microsoft permission boundary, not a setup gap.</p>
+    <div class="limit-card">
+      <h3>What this means in practice</h3>
+      <p>Jennifer continues to apply the color tags manually while we work the gap. Microsoft is expected to expand Copilot's capabilities over the next 6 to 12 months. In the meantime, I am exploring complementary tools with Brian to see what else can close that gap sooner.</p>
+    </div>
+  </div>
+
+  <div class="body-section">
+    <div class="section-label">What this means for each of you</div>
+    <h2>Personalized next steps</h2>
+
+    <div class="person-card jason">
+      <div class="person-tag">For Jason</div>
+      <h3>Six-week trial of the simplified summary approach</h3>
+      <p>You agreed to a six-week trial starting next week. Jennifer will tune the summary length to 3 to 5 bullet points to fit your workflow. We will assess how it is landing throughout the trial and adjust the wording based on what is useful and what is not.</p>
+    </div>
+
+    <div class="person-card kenneth">
+      <div class="person-tag">For Kenneth</div>
+      <h3>Task management integration is the gating question</h3>
+      <p>Your point about needing task management integration alongside the email summary is well taken. Before we move forward with rolling the summary view to you, I am researching how Copilot and related tools can automatically update and track follow-up items, which is the gap you described. I will share findings as I have them.</p>
+    </div>
+
+    <div class="person-card jennifer">
+      <div class="person-tag">For Jennifer</div>
+      <h3>Tutorials, manual coding, and tuning for Jason's trial</h3>
+      <p>You will schedule the face-to-face tutorials with each of them once the system is further refined, continue applying color coding manually in the meantime, and fine-tune the summary outputs for Jason ahead of his trial.</p>
+    </div>
+  </div>
+
+  <div class="body-section">
+    <div class="section-label">What happens next</div>
+    <h2>The week ahead at a glance</h2>
+    <div class="timeline-grid">
+      <div class="timeline-card">
+        <div class="tc-when">This weekend</div>
+        <h4>Research</h4>
+        <p>Melissa investigates Copilot's task integration capabilities and complementary tools for Kenneth's follow-up tracking question.</p>
+      </div>
+      <div class="timeline-card">
+        <div class="tc-when">Monday</div>
+        <h4>Internal sync</h4>
+        <p>Melissa and Jennifer meet to review progress and align on the week ahead, including the soft start of Jason's trial.</p>
+      </div>
+      <div class="timeline-card">
+        <div class="tc-when">Next week</div>
+        <h4>Jason's trial begins</h4>
+        <p>Six-week trial of the brief summary approach starts. Jennifer is hands-on supporting tuning and adjustments.</p>
+      </div>
+      <div class="timeline-card">
+        <div class="tc-when">Next Friday</div>
+        <h4>Check-in</h4>
+        <p>Same 2:00 PM slot for our 15-minute check-in. Weekend research findings and Jason's first days of the trial.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="body-section">
+    <div class="closing-card">
+      <p>If anything comes up between now and our next check-in, do not hesitate to reach out. Thank you again for the time today.</p>
+      <p class="sign-off">Best,<br>Melissa</p>
+    </div>
+  </div>
+
+  <footer>
+    AUDIA Consulting &middot; Baker Katz Email Engagement &middot; Friday Check-in Recap &middot; June 12, 2026
+  </footer>
+
+</div>
+
+</body>
+</html>
